@@ -6,6 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { ZakatCalculator } from '@/components/tools/ZakatCalculator';
 import { ToolGate } from '@/components/auth/ToolGate';
 import { CTABand } from '@/components/CTABand';
+import { ToolGuideLink } from '@/components/tools/ToolGuideLink';
 
 export const metadata: Metadata = {
   title: 'Zakat Calculator | zakat on shares and investments',
@@ -82,6 +83,8 @@ export default function ZakatPage() {
               .
             </p>
           </div>
+
+          <ToolGuideLink toolSlug="zakat-calculator" className="mt-8" />
         </div>
       </Section>
 

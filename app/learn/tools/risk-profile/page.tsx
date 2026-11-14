@@ -5,6 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { RiskProfileQuiz } from '@/components/tools/RiskProfileQuiz';
 import { ToolGate } from '@/components/auth/ToolGate';
 import { PhilosophyStrip } from '@/components/PhilosophyStrip';
+import { ToolGuideLink } from '@/components/tools/ToolGuideLink';
 
 export const metadata: Metadata = {
   title: 'Risk Profile Quiz | what kind of investor are you?',
@@ -59,6 +60,8 @@ export default function RiskProfilePage() {
               you cannot evaluate is one you will abandon at exactly the wrong moment.
             </p>
           </div>
+
+          <ToolGuideLink toolSlug="risk-profile" className="mt-8" />
         </div>
       </Section>
 

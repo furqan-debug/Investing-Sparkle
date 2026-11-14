@@ -14,7 +14,7 @@ export type Block =
   | { type: 'ol'; items: string[] }
   | { type: 'callout'; text: string };
 
-export type Category = 'Beginner' | 'Intermediate' | 'Market Updates' | 'Advisory';
+export type Category = 'Beginner' | 'Intermediate' | 'Market Updates' | 'Advisory' | 'Tool Guides';
 
 export type Article = {
   slug: string;
@@ -29,5 +29,7 @@ export type Article = {
   draft?: boolean;
   /** Slugs of related articles. Falls back to same-category when empty. */
   related?: string[];
+  /** The calculator this guide explains, if any. Renders a CTA and a back link. */
+  toolSlug?: string;
   body: Block[];
 };

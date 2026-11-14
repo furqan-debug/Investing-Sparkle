@@ -5,6 +5,7 @@ import { PageHero } from '@/components/PageHero';
 import { CompoundingCalculator } from '@/components/tools/CompoundingCalculator';
 import { ToolGate } from '@/components/auth/ToolGate';
 import { CTABand } from '@/components/CTABand';
+import { ToolGuideLink } from '@/components/tools/ToolGuideLink';
 
 export const metadata: Metadata = {
   title: 'Compounding Calculator | see what time does to your money',
@@ -69,6 +70,8 @@ export default function CompoundingPage() {
               something.
             </p>
           </div>
+
+          <ToolGuideLink toolSlug="compounding-calculator" className="mt-8" />
         </div>
       </Section>
 

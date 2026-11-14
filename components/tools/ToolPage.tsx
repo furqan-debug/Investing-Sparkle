@@ -7,6 +7,7 @@ import { Section, SectionHeading } from '@/components/ui/Section';
 import { ToolGate } from '@/components/auth/ToolGate';
 import { CTABand } from '@/components/CTABand';
 import { SourceNote } from './ToolUI';
+import { ToolGuideLink } from './ToolGuideLink';
 import { getCategory, getTool } from '@/content/tools';
 import { TAX_YEAR, VERIFIED_ON } from '@/content/tax-rates';
 import { formatDate } from '@/lib/format';
@@ -89,6 +90,8 @@ export function ToolPage({
               intro={content.sourceIntro}
             />
           </div>
+
+          <ToolGuideLink toolSlug={content.slug} className="mt-8" />
         </div>
       </Section>
 

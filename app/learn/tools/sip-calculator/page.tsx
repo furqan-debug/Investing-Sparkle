@@ -6,6 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { SipCalculator } from '@/components/tools/SipCalculator';
 import { ToolGate } from '@/components/auth/ToolGate';
 import { CTABand } from '@/components/CTABand';
+import { ToolGuideLink } from '@/components/tools/ToolGuideLink';
 
 export const metadata: Metadata = {
   title: 'SIP Calculator | what monthly investing builds up to',
@@ -78,6 +79,8 @@ export default function SipPage() {
               , including how to work around the absence of an automatic mechanism.
             </p>
           </div>
+
+          <ToolGuideLink toolSlug="sip-calculator" className="mt-8" />
         </div>
       </Section>
 

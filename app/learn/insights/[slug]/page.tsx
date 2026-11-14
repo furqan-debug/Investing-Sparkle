@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { MessageCircle, Info } from 'lucide-react';
+import { MessageCircle, Info, ArrowRight, Calculator } from 'lucide-react';
 
 import { Section, SectionHeading } from '@/components/ui/Section';
 import { PageHero } from '@/components/PageHero';
@@ -9,6 +9,7 @@ import { LogoMark } from '@/components/Logo';
 import { ArticleCard } from '@/components/ArticleCard';
 import { Newsletter } from '@/components/Newsletter';
 import { articles, getArticle, relatedArticles, type Block } from '@/content/insights';
+import { getTool } from '@/content/tools';
 import { site } from '@/content/site';
 import { whatsappLink, whatsappMessages } from '@/content/whatsapp';
 import { formatDate } from '@/lib/format';
@@ -83,6 +84,7 @@ export default async function ArticlePage({ params }: Params) {
   if (!article) notFound();
 
   const related = relatedArticles(article);
+  const tool = article.toolSlug ? getTool(article.toolSlug) : undefined;
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -118,6 +120,35 @@ export default async function ArticlePage({ params }: Params) {
           <div className="prose-article mx-auto max-w-2xl">
             {article.body.map((block, i) => renderBlock(block, i))}
           </div>
+
+          {/* Tool CTA */}
+          {tool && tool.status === 'live' && (
+            <div className="mx-auto mt-10 max-w-2xl overflow-hidden rounded-2xl border border-sparkle-400/25 bg-sparkle-400/[0.05] p-6">
+              <div className="flex items-start gap-4">
+                <span
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-sparkle-400/25 bg-sparkle-400/[0.08]"
+                  aria-hidden
+                >
+                  <Calculator className="h-5 w-5 text-sparkle-300" />
+                </span>
+                <div className="min-w-0">
+                  <p className="mono-label text-[10px] text-sparkle-300">Run your own numbers</p>
+                  <h2 className="mt-2 font-sans text-lg font-semibold text-ink">{tool.name}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{tool.blurb}</p>
+                  <Link
+                    href={`/learn/tools/${tool.slug}`}
+                    className="btn btn--primary btn--md btn-liquid btn-liquid--primary mt-4"
+                  >
+                    Open the calculator
+                    <ArrowRight aria-hidden />
+                  </Link>
+                  <p className="mt-3 text-xs text-muted">
+                    Free with a Google account. No card, no trial.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Author box */}
           <div className="mx-auto mt-10 flex max-w-2xl gap-4 rounded-2xl border border-line bg-white p-5">

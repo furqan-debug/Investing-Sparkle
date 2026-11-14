@@ -6,6 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { RoiCalculator } from '@/components/tools/RoiCalculator';
 import { ToolGate } from '@/components/auth/ToolGate';
 import { CTABand } from '@/components/CTABand';
+import { ToolGuideLink } from '@/components/tools/ToolGuideLink';
 
 export const metadata: Metadata = {
   title: 'ROI Calculator | what a holding actually returned',
@@ -76,6 +77,8 @@ export default function RoiPage() {
               what a portfolio review actually consists of.
             </p>
           </div>
+
+          <ToolGuideLink toolSlug="roi-calculator" className="mt-8" />
         </div>
       </Section>
 

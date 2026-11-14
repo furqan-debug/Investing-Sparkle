@@ -7,6 +7,7 @@ import { PageHero } from '@/components/PageHero';
 import { InsightsBrowser } from '@/components/InsightsBrowser';
 import { Newsletter } from '@/components/Newsletter';
 import { CTABand } from '@/components/CTABand';
+import { ArticleCard } from '@/components/ArticleCard';
 import { publishedArticles, activeCategories } from '@/content/insights';
 
 export const metadata: Metadata = {
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
 
 export default function InsightsPage() {
   const [lead] = publishedArticles;
+  const guides = publishedArticles.filter((a) => a.category === 'Tool Guides');
+  const featuredGuides = guides.slice(0, 3);
 
   return (
     <>
@@ -54,6 +57,31 @@ export default function InsightsPage() {
                 </p>
               </div>
             </div>
+          </ScrollReveal>
+        </Section>
+      )}
+
+      {featuredGuides.length > 0 && (
+        <Section tone="paper">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <ScrollReveal>
+              <SectionHeading eyebrow="Tool guides" title="Every calculator, explained." />
+            </ScrollReveal>
+            <Link
+              href="/learn/guides"
+              className="link-hover text-sm font-medium text-green-300"
+            >
+              All {guides.length} tool guides
+            </Link>
+          </div>
+          <ScrollReveal delay={0.1}>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {featuredGuides.map((a) => (
+                <li key={a.slug}>
+                  <ArticleCard article={a} />
+                </li>
+              ))}
+            </ul>
           </ScrollReveal>
         </Section>
       )}
